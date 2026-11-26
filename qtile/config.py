@@ -201,28 +201,39 @@ screens = [
                     name_transform=lambda name: name.upper(),
                 ),
                 # widget.TextBox("default config", name="default"),
-                # widget.Brightness(step=10, **widget_defaults),
+                #widget.Brightness(step=10, **widget_defaults),
                 
-               # resource utilization widgets
+                # resource utilization widgets
                 widget.Net(interface=widget_config["net"]["interface"], 
                             format=widget_config["net"]["format"], 
                             **widget_defaults),
-
+                widget.Sep(),
                 widget.CPU(
                     format="CPU {load_percent}%",
                     update_interval=2
-                    ),
-                widget.Memory(
-                    format="Mem {MemPercent:.0f}% MB",
-                    update_ineterval=2
                     ),
                 widget.ThermalSensor(
                     format="{temp:.0f}°C",
                     update_interval=2
                     ),
+                widget.Sep(),
+                widget.Memory(
+                    format="RAM {MemPercent:.0f}%",
+                    update_ineterval=2
+                    ),
+               
+                widget.Sep(),
                 widget.BatteryIcon(
                     theme_path=widget_config["battery"]["icon_path"], scale=widget_config["battery"]["scale"]),
-                widget.Volume(
+                widget.Battery(
+                    format="{char} {percent:2.0%} {hour:d}:{min:02d}",
+                    charge_char="\u26A1",
+                    discharge_char="\u2B07",
+                    low_percentage=0.15,
+                    low_foreground="ff5555",
+                    ),
+               widget.Sep(),
+               widget.Volume(
                     fontsize=20,
                     padding=6,
                     emoji=True,
@@ -234,10 +245,10 @@ screens = [
                 # widget.Spacer(length=bar.STRETCH),
                 widget.Clock(
                     format=widget_config["clock"]["format"]),
-                # widget.Spacer(length=bar.STRETCH),
-
- 
+                #widget.Spacer(),
+                widget.Sep(),
                 widget.Systray(icon_size=24, padding=8),
+                widget.Sep(),
 
                 widget.TextBox(
                     text="⏻",
