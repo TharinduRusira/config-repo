@@ -163,10 +163,10 @@ widget_defaults = dict(
 
 widget_config = {
     'battery' : {
-            # "icon_path" : "/usr/share/icons/Papirus-Dark/32x32/status",
+            "icon_path" : "/usr/share/icons/Papirus-Dark/32x32/status",
             #"icon_path" : "/usr/share/icons/breeze-dark/status/16",
-            "icon_path" : "/usr/share/icons/AdwaitaLegacy/48x48/legacy",
-            "scale" : 1.6
+            #"icon_path" : "/usr/share/icons/AdwaitaLegacy/48x48/legacy",
+            "scale" : 1.5,
         },
     'clock' : {
         'format' : "%Y-%m-%d %a %I:%M %p"
@@ -256,9 +256,7 @@ screens = [
                     font="JetBrainsMono Nerd Font",
                     padding=8,
                     mouse_callbacks={
-                        "Button1": lazy.spawn("systemctl suspend-then-hibernate"),
-                        "Button2": lazy.spawn("systemctl reboot"),
-                        "Button3" : lazy.spawn("systemctl poweroff")
+                        "Button1": lazy.spawn("/home/tharindu/.config/qtile/powermenu.sh"),
                     }
                 ),
  
